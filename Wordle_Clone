@@ -1,0 +1,56 @@
+from random import choice
+from english_words import get_english_words_set
+
+def wordle():
+    words = get_english_words_set(['web2'],lower=True)
+
+    six_letter_words = []
+    for word in words:
+        if len(word) == 6:
+            six_letter_words.append(word)
+
+    print("==============================Welcome to Wordle Clone==============================")
+
+    while True:
+        playing = input("Play a game: 1 \nExit the game: 0 \n")
+
+        if playing == "0":
+            print("Thank you for playing!")
+            return
+
+        elif playing == "1":
+            answer = choice(six_letter_words)
+            chances = 6
+
+            print("Please note: correct position: ⬜, incorrect position: 🟩, incorrect letter: ⬛")
+            while chances > 0:
+                guess = input("Enter your 6 letter word guess: ").lower()
+
+                if len(guess) != 6:
+                    print("Please enter a 6 letter guess.")
+                    continue
+                elif guess == answer:
+                    print("You guessed the word correctly!")
+                    break
+                else:
+                    chances -= 1
+                    print("Incorrect guess!")
+                    print(f"Chances remaining: {chances}")
+
+                hint = ""
+
+                for i in range(6):
+                    if guess[i] == answer[i]:
+                        hint += "⬜"
+                    elif guess[i] in answer:
+                        hint += "🟩"
+                    else:
+                        hint += "⬛"
+                print(hint)
+
+            if chances == 0:
+                print(f"Out of chances! The word was: {answer}")
+        else:
+            print("Please enter 1 or 0")
+
+wordle()
